@@ -15,10 +15,9 @@ const Hewan = sequelize.define('Hewan', {
     type: DataTypes.STRING,
     allowNull: false
   },
-  // Tambahan kolom tanggal lahir
   tanggal_lahir: {
     type: DataTypes.DATEONLY, 
-    allowNull: true // Bisa dikosongkan jika tidak tahu pastinya
+    allowNull: true 
   },
   harga: {
     type: DataTypes.INTEGER,

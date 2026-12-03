@@ -15,7 +15,6 @@ class HewanService {
   }
 
   static async getAll() {
-    // Read operation biasanya tidak butuh transaction kecuali untuk 'Locking'
     return await db.Hewan.findAll({
       order: [['createdAt', 'DESC']]
     });
@@ -30,7 +29,6 @@ class HewanService {
   static async update(id, payload) {
     const t = await db.sequelize.transaction();
     try {
-      // Ambil data dengan lock agar tidak diubah proses lain saat kita sedang update
       const hewan = await this.getById(id, t); 
       
       const updatedHewan = await hewan.update(payload, { transaction: t });

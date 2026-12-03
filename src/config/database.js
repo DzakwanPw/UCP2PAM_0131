@@ -11,10 +11,11 @@ const sequelize = new Sequelize(
     dialect: 'mysql',
     logging: false,
     dialectOptions: {
-      ssl: {
-        require: true,
-        rejectUnauthorized: false,
-      }
+      // ssl: {
+      //   require: true,
+      //   rejectUnauthorized: false,
+      // }
+      ssl : false
     },
     pool: {
       max: 5,
